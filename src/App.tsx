@@ -1,18 +1,26 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
-import Navbar from "./components/Navbar";
-import Login from "./components/Login";
-import Dashboard from "./components/Dashboard";
-import Students from "./components/Students";
-import Grades from "./components/Grades";
-import Admin from "./components/Admin";
-import { useState } from "react";
+import Navbar from "./Components/Navbar";
+import Login from "./Components/Login";
+import Dashboard from "./Components/Dashboard";
+import Students from "./Components/Students";
+import Grades from "./Components/Grades";
+import Admin from "./Components/Admin";
+import { useEffect, useState } from "react";
+import 'bootstrap/dist/css/bootstrap.min.css';
 
 function App() {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
+  useEffect(() => {
+    const loginStatus = localStorage.getItem("isLoggedIn");
+    if (loginStatus === "true") {
+      setIsLoggedIn(true);
+    }
+  }, []);
+
   return (
     <BrowserRouter>
-      {isLoggedIn && <Navbar setIsLoggedIn={setIsLoggedIn} />}
+      {isLoggedIn && <Navbar isLoggedIn={isLoggedIn} setIsLoggedIn={setIsLoggedIn} />}
 
       <Routes>
         <Route path="/" element={<Login setIsLoggedIn={setIsLoggedIn} />} />
